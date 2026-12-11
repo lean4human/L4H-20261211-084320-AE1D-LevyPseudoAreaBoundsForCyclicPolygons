@@ -24,6 +24,30 @@
           "value": "此问以边长决定的伪面积为基准，询问是否存在适用于任意边数和所有共圆多边形的这两个统一数值界。"
         }
       },
+      "review": {
+        "boundary_cases": "The index wraps from the last vertex to the first. Triangles, quadrilaterals and regular polygons are included. Both inequalities permit equality and both boundary orientations are allowed.",
+        "correspondence": {
+          "conclusion": "One proposition asserts both weak comparisons for each eligible polygon. The lower constant is the base of the natural logarithm divided by pi, and the upper constant is one.",
+          "correspondence": "The two strict supporting-edge orientations describe exactly the simple boundary orders among distinct points on a circle. Coordinate distance, unsigned shoelace area and the finite side factors realize the source definitions.",
+          "definitions": "Printed pages one and two supply the simple planar and cyclic setting, the area and perimeter, and the pseudo-area in Equation One. The quotient is actual area divided by pseudo-area.",
+          "hypotheses": "The natural number of sides is at least three. The vertices are distinct, occur in either order around their simple boundary, and lie on a common circle of positive radius.",
+          "reviewer": "site-review-okrXpOghuV8wmFHyegbv3O5J6GLYovsZSiRmRLQgvjw",
+          "scope": "The fixed target is the page three question attributed to Lévy. The page fifteen first remark revisits removal of side restrictions for the upper bound. The page sixteen second remark concerns a different noncyclicity implication.",
+          "source_statement": "The opening of printed page three in Chouikha’s first arXiv version reports Lévy’s question and displays two inclusive numerical bounds for every cyclic polygon."
+        },
+        "dependencies": "The target imports Mathlib for finite sums and products and ordinary real operations. The source identification uses Euclidean distances and the shoelace area formula and does not require a solution declaration.",
+        "domains": "For each natural side count at least three, a finite cyclic index type enumerates real-plane vertices. The existential real center and positive real radius may depend on the vertex sequence.",
+        "evidence": {
+          "audit_sha256": "a6951d3008d44e731927223dad45ea1c7d34ef93ef69c64346fb1f00067a0f7e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0e54f70b9d2a9355de0feb0ad256adb059e4336c2237c4692f31b432102ff2d5"
+        },
+        "nonvacuity": "A triangle on the unit circle with vertices on the positive horizontal, positive vertical and negative horizontal axes meets the hypotheses. Noncollinearity makes each side strictly shorter than its complementary boundary path, so the perimeter and pseudo-area are positive.",
+        "preparer": "site-publication-76154d1ecf7b70909906eb33cef6e2e2cc9823ab",
+        "reviewer": "site-review-okrXpOghuV8wmFHyegbv3O5J6GLYovsZSiRmRLQgvjw",
+        "source_sha256": "39682d9305868e488afa3540f62046a6d608176f2c28311dc2ed83efb3b21366",
+        "target_digest": "f9b607bb9a75ed51101909ce77ad86eb0389bf2c211e8783af06d70957901ec3"
+      },
       "source": {
         "authors": [
           "Paul Lévy"
@@ -34,7 +58,7 @@
         "revision": "76154d1ecf7b70909906eb33cef6e2e2cc9823ab",
         "sha256": "39682d9305868e488afa3540f62046a6d608176f2c28311dc2ed83efb3b21366"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f9b607bb9a75ed51101909ce77ad86eb0389bf2c211e8783af06d70957901ec3"
     }
   }

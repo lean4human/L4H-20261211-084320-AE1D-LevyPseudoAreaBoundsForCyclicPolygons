@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 3$ and each simple planar cyclic $n$-gon $\\Pi_n$",
+      "id": "side-count-and-quantified-planar-polygon",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 3 ≤ n → ∀ v : Fin n → ℝ × ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The polygon has distinct vertices on a common circle of positive radius. The vertices are listed along its boundary, in either orientation.",
+      "id": "simple-boundary-order-and-cyclicity",
+      "lean_fragment": "    let edgeDet : Fin n → Fin n → ℝ := fun i j =>\n      determinant (subtract (v (next i)) (v i)) (subtract (v j) (v i))\n    let ordered : Prop :=\n      Function.Injective v ∧\n        ((∀ i j : Fin n, j ≠ i → j ≠ next i → 0 < edgeDet i j) ∨\n         (∀ i j : Fin n, j ≠ i → j ≠ next i → edgeDet i j < 0))\n    let distanceSquared : (ℝ × ℝ) → (ℝ × ℝ) → ℝ := fun p q =>\n      (p.1 - q.1) ^ 2 + (p.2 - q.2) ^ 2\n    let cyclic : Prop :=\n      ∃ (center : ℝ × ℝ) (radius : ℝ),\n        0 < radius ∧ ∀ i : Fin n, distanceSquared (v i) center = radius ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $a_i$ for the Euclidean length of the side from vertex $i$ to its successor, counting the closing side. Let $A_n$ be the Euclidean area enclosed by the polygon, and set\n$$\nL_n=\\sum_{i=1}^{n}a_i,\\qquad",
+      "id": "edge-lengths-and-perimeter",
+      "lean_fragment": "    let side : Fin n → ℝ := fun i =>\n      Real.sqrt (distanceSquared (v (next i)) (v i))\n    let perimeter : ℝ := Finset.sum Finset.univ side",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A_n$ be the Euclidean area enclosed by the polygon, and set",
+      "id": "unsigned-enclosed-area",
+      "lean_fragment": "    let area : ℝ :=\n      abs (Finset.sum Finset.univ (fun i : Fin n => determinant (v i) (v (next i)))) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P_n=\\frac{L_n^2}{4}\\sqrt{\\prod_{i=1}^{n}\\left(1-\\frac{2a_i}{L_n}\\right)},\\qquad\n\\phi_n=\\frac{A_n}{P_n}.",
+      "id": "pseudo-area-and-ratio",
+      "lean_fragment": "    let pseudoArea : ℝ :=\n      perimeter ^ 2 / 4 *\n        Real.sqrt (Finset.prod Finset.univ (fun i : Fin n => 1 - 2 * side i / perimeter))\n    let ratio : ℝ := area / pseudoArea",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 3$ and each simple planar cyclic $n$-gon $\\Pi_n$, is the ratio of its area to its pseudo-area between $e/\\pi$ and $1$, inclusive? In the notation below, does every such polygon satisfy\n$$\n\\frac{e}{\\pi}\\le \\phi_n\\le 1?\n$$",
+      "id": "unrestricted-inclusive-fixed-bounds",
+      "lean_fragment": "    ordered → cyclic → Real.exp 1 / Real.pi ≤ ratio ∧ ratio ≤ 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-76154d1ecf7b70909906eb33cef6e2e2cc9823ab",
+  "reading": {
+    "en": {
+      "contribution": "The formalization encodes boundary order in either orientation and expresses area, perimeter and pseudo-area directly from the vertices. It retains both inclusive bounds without imposing a side-length threshold.",
+      "credit": "Chouikha attributes the question to Paul Lévy and cites his work on isoperimetric problems and articulated polygons. This review follows the question as reproduced by Chouikha. Chouikha also states a forward lower comparison and treats the upper bound under additional side-length hypotheses.",
+      "motivation": "The pseudo-area packages the side lengths into one quantity. Lévy asks whether the true area of every cyclic polygon, divided by that quantity, lies between the base of the natural logarithm divided by pi and one, inclusive, uniformly in the number of sides.",
+      "statement": "For each integer $n\\ge 3$ and each simple planar cyclic $n$-gon $\\Pi_n$, is the ratio of its area to its pseudo-area between $e/\\pi$ and $1$, inclusive? In the notation below, does every such polygon satisfy\n$$\n\\frac{e}{\\pi}\\le \\phi_n\\le 1?\n$$",
+      "title": "Lévy’s pseudo-area bounds for cyclic polygons"
+    },
+    "zh": {
+      "contribution": "形式化用顶点定义边界顺序、周长、面积和伪面积，纳入两个边界方向，保留原题的两个弱不等式，并允许所有符合题设的边长。",
+      "credit": "舒伊哈将该问题归于保罗·莱维，并引述其关于等周问题与铰接多边形的著作。本次审核以舒伊哈转述的题面为准。舒伊哈还陈述了正向的下界比较，并在附加边长条件下讨论上界。",
+      "motivation": "伪面积由各条边的长度决定。莱维询问任意边数的共圆多边形，其实际面积与伪面积之比是否总介于自然对数的底除以圆周率与一之间，并允许取到两个端点。",
+      "statement": "对每个整数 $n\\ge 3$ 和每个简单平面共圆 $n$ 边形 $\\Pi_n$，其面积与伪面积之比是否总落在含端点的区间 $[e/\\pi,1]$ 内？用下列记号表示，是否恒有\n$$\n\\frac{e}{\\pi}\\le \\phi_n\\le 1?\n$$",
+      "title": "莱维的共圆多边形伪面积比值双边界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-084320-AE1D-LevyPseudoAreaBoundsForCyclicPolygons",
+  "review_scope": {
+    "boundary_cases": "The index wraps from the last vertex to the first. Triangles, quadrilaterals and regular polygons are included. Both inequalities permit equality and both boundary orientations are allowed.",
+    "correspondence": {
+      "conclusion": "One proposition asserts both weak comparisons for each eligible polygon. The lower constant is the base of the natural logarithm divided by pi, and the upper constant is one.",
+      "correspondence": "The two strict supporting-edge orientations describe exactly the simple boundary orders among distinct points on a circle. Coordinate distance, unsigned shoelace area and the finite side factors realize the source definitions.",
+      "definitions": "Printed pages one and two supply the simple planar and cyclic setting, the area and perimeter, and the pseudo-area in Equation One. The quotient is actual area divided by pseudo-area.",
+      "hypotheses": "The natural number of sides is at least three. The vertices are distinct, occur in either order around their simple boundary, and lie on a common circle of positive radius.",
+      "reviewer": "site-review-okrXpOghuV8wmFHyegbv3O5J6GLYovsZSiRmRLQgvjw",
+      "scope": "The fixed target is the page three question attributed to Lévy. The page fifteen first remark revisits removal of side restrictions for the upper bound. The page sixteen second remark concerns a different noncyclicity implication.",
+      "source_statement": "The opening of printed page three in Chouikha’s first arXiv version reports Lévy’s question and displays two inclusive numerical bounds for every cyclic polygon."
+    },
+    "dependencies": "The target imports Mathlib for finite sums and products and ordinary real operations. The source identification uses Euclidean distances and the shoelace area formula and does not require a solution declaration.",
+    "domains": "For each natural side count at least three, a finite cyclic index type enumerates real-plane vertices. The existential real center and positive real radius may depend on the vertex sequence.",
+    "nonvacuity": "A triangle on the unit circle with vertices on the positive horizontal, positive vertical and negative horizontal axes meets the hypotheses. Noncollinearity makes each side strictly shorter than its complementary boundary path, so the perimeter and pseudo-area are positive.",
+    "preparer": "site-publication-76154d1ecf7b70909906eb33cef6e2e2cc9823ab",
+    "reviewer": "site-review-okrXpOghuV8wmFHyegbv3O5J6GLYovsZSiRmRLQgvjw",
+    "source_sha256": "39682d9305868e488afa3540f62046a6d608176f2c28311dc2ed83efb3b21366",
+    "target_digest": "f9b607bb9a75ed51101909ce77ad86eb0389bf2c211e8783af06d70957901ec3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Lévy"
+    ],
+    "locator": "Opening of printed page three in Section One of On a conjecture about cyclic polygons by Abd Raouf Chouikha. Definitions on printed pages one and two.",
+    "path": "README.md",
+    "prior_credit": "Paul Lévy posed the problem. Abd Raouf Chouikha records the question and credits Lévy’s work on isoperimetric problems and articulated polygons.",
+    "revision": "76154d1ecf7b70909906eb33cef6e2e2cc9823ab",
+    "sha256": "39682d9305868e488afa3540f62046a6d608176f2c28311dc2ed83efb3b21366"
+  },
+  "source_digest": "39682d9305868e488afa3540f62046a6d608176f2c28311dc2ed83efb3b21366",
+  "sources": {
+    "README.md": {
+      "sha256": "39682d9305868e488afa3540f62046a6d608176f2c28311dc2ed83efb3b21366"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 3 ≤ n → ∀ v : Fin n → ℝ × ℝ,\n    let next : Fin n → Fin n := fun i =>\n      ⟨(i.val + 1) % n, Nat.mod_lt _ (Nat.zero_lt_of_lt i.isLt)⟩\n    let subtract : (ℝ × ℝ) → (ℝ × ℝ) → ℝ × ℝ := fun p q =>\n      (p.1 - q.1, p.2 - q.2)\n    let determinant : (ℝ × ℝ) → (ℝ × ℝ) → ℝ := fun p q =>\n      p.1 * q.2 - p.2 * q.1\n    let edgeDet : Fin n → Fin n → ℝ := fun i j =>\n      determinant (subtract (v (next i)) (v i)) (subtract (v j) (v i))\n    let ordered : Prop :=\n      Function.Injective v ∧\n        ((∀ i j : Fin n, j ≠ i → j ≠ next i → 0 < edgeDet i j) ∨\n         (∀ i j : Fin n, j ≠ i → j ≠ next i → edgeDet i j < 0))\n    let distanceSquared : (ℝ × ℝ) → (ℝ × ℝ) → ℝ := fun p q =>\n      (p.1 - q.1) ^ 2 + (p.2 - q.2) ^ 2\n    let cyclic : Prop :=\n      ∃ (center : ℝ × ℝ) (radius : ℝ),\n        0 < radius ∧ ∀ i : Fin n, distanceSquared (v i) center = radius ^ 2\n    let side : Fin n → ℝ := fun i =>\n      Real.sqrt (distanceSquared (v (next i)) (v i))\n    let perimeter : ℝ := Finset.sum Finset.univ side\n    let area : ℝ :=\n      abs (Finset.sum Finset.univ (fun i : Fin n => determinant (v i) (v (next i)))) / 2\n    let pseudoArea : ℝ :=\n      perimeter ^ 2 / 4 *\n        Real.sqrt (Finset.prod Finset.univ (fun i : Fin n => 1 - 2 * side i / perimeter))\n    let ratio : ℝ := area / pseudoArea\n    ordered → cyclic → Real.exp 1 / Real.pi ≤ ratio ∧ ratio ≤ 1\n",
+    "state": "preparing",
+    "target_digest": "f9b607bb9a75ed51101909ce77ad86eb0389bf2c211e8783af06d70957901ec3"
+  },
+  "target_id": "proposition"
+}

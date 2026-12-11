@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The natural-number and integer wordings have the same permitted side counts above the guard. Values below three do not enter the polygon claim.",
+      "clause": "side-count-and-quantified-planar-polygon",
+      "conclusion": "Once a vertex map satisfies the geometric hypotheses, it must satisfy the same pair of numerical bounds as any other map and any other allowed side count.",
+      "definitions": "A finite index of size equal to the side count lists vertices in the real plane, represented as ordered pairs of real coordinates.",
+      "dependencies": "The modular successor is well-defined from the strict finite-index bound. Planarity requires only the real-coordinate codomain and no embedding parameter.",
+      "hypotheses": "The size guard is weak, includes three, and precedes the universal vertex quantifier. Geometric eligibility is supplied by ordered and cyclic at the end.",
+      "nonvacuity": "Three points at the top and horizontal extremes of the unit circle give a concrete admissible instance of the quantified family.",
+      "quantifiers": "The outer universal quantifier is over the side count. The second universal quantifier ranges over every real-plane vertex map at that fixed count.",
+      "scope_and_credit": "The quantifiers come from the opening of printed page three, with the minimum side count made explicit in Section Two on printed page four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A line meets a circle in at most two points, so the strict determinant signs lose no collinear triple. The two signs include both orientations and require no fixed starting vertex.",
+      "clause": "simple-boundary-order-and-cyclicity",
+      "conclusion": "Consecutive points in circular order make every directed edge strictly supporting with a common sign. Conversely the supporting-edge test permits only adjacent points in one of the two boundary orders.",
+      "definitions": "Injectivity imposes distinctness. A common squared distance from a center with positive radius means precisely that all vertices lie on one Euclidean circle.",
+      "dependencies": "Edge determinants test the oriented half-plane by subtracting the edge start from both points. Squaring preserves the distance test because the radius is positive.",
+      "hypotheses": "With distinct points on one circle, a chord joining nonneighbors has vertices on both sides. The remaining boundary path would cross that chord, which is impossible for a simple polygon.",
+      "nonvacuity": "The unit-circle triangle satisfies the distance equation, injectivity and consistent support signs. Reversing its vertex order satisfies the other branch.",
+      "quantifiers": "For each vertex map the center and radius are existential choices. The distance equation applies to every vertex, and a single orientation sign applies to every edge and nonendpoint.",
+      "scope_and_credit": "Printed pages one and two describe a simple planar boundary and inscription in a circle. The support condition is equivalent within this cyclic setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The successor is reduced modulo the side count, so the last edge contributes exactly as the other edges do. Reversal preserves the multiset of lengths.",
+      "clause": "edge-lengths-and-perimeter",
+      "conclusion": "The finite perimeter sum is the source perimeter used in the coefficient and in every factor of the pseudo-area.",
+      "definitions": "The side function takes the square root of the sum of the squared coordinate differences. The perimeter is the finite sum of these Euclidean lengths.",
+      "dependencies": "This clause depends on the modular successor and squared Euclidean distance. Summing over the finite universe adds each side once.",
+      "hypotheses": "Distinct vertices and at least three indices make successive vertices distinct, including the final edge from last to first. Each length is therefore positive.",
+      "nonvacuity": "In the triangle formed by the top and horizontal extremes of the unit circle, all three side lengths and their sum are strictly positive.",
+      "quantifiers": "For every index of the vertex map there is one side from that vertex to its successor. The perimeter uses all such indices at the current side count.",
+      "scope_and_credit": "Section One and Equation One use the actual side lengths and their total. No equal-side or maximum-side hypothesis belongs to this definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The wrap-around determinant is included. Reversing the listing flips the signed sum and leaves the unsigned value unchanged.",
+      "clause": "unsigned-enclosed-area",
+      "conclusion": "The unsigned area is the numerator of the quotient and does not depend on whether the vertices are listed clockwise or counterclockwise.",
+      "definitions": "The coordinate determinant sum is the signed shoelace expression. Taking its absolute value and dividing by two gives the ordinary enclosed area.",
+      "dependencies": "This uses the determinant on real coordinate pairs, the modular successor and absolute value. The shoelace identity connects the coordinates to Euclidean area.",
+      "hypotheses": "The earlier boundary hypothesis makes the polygon simple. It supplies exactly the standard setting for using the shoelace formula for Euclidean area.",
+      "nonvacuity": "The triangle formed by the top and horizontal extremes of the unit circle has area one, so this numerator can be strictly positive.",
+      "quantifiers": "Every admissible vertex map has one area given by one cyclic sum over all vertices and their immediate successors.",
+      "scope_and_credit": "The numerator is the area described on printed pages one and two and used in the quotient directly after Equation One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product includes the closing side exactly once. Three- and four-sided cyclic polygons use the same formula and require no special handling.",
+      "clause": "pseudo-area-and-ratio",
+      "conclusion": "Every factor under the root is positive, so the pseudo-area is positive and the Lean division has the same ordinary meaning as the paper’s quotient.",
+      "definitions": "The perimeter squared divided by four multiplies the square root of the product of one minus twice each side length divided by the perimeter. The quotient takes area over this pseudo-area.",
+      "dependencies": "This depends on the finite perimeter and side definitions, the strict triangle inequality for a noncollinear broken path, and the real square root of a positive product.",
+      "hypotheses": "The perimeter is positive. Each side is strictly shorter than the path along all the other sides because that path passes through a third, noncollinear circle point.",
+      "nonvacuity": "For the unit-circle triangle used here the side lengths are two and two copies of the square root of two. Each is strictly less than half the perimeter.",
+      "quantifiers": "For each eligible polygon the product ranges over every side, with one factor for each index, followed by a single square root.",
+      "scope_and_credit": "Equation One of printed page two defines the pseudo-area, and the following quotient definition divides the actual area by it. The regular comparison in Equation Two is separate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak comparisons include equality. In particular the source explicitly mentions equality of area and pseudo-area for triangles and cyclic quadrilaterals on printed page two.",
+      "clause": "unrestricted-inclusive-fixed-bounds",
+      "conclusion": "The Lean conjunction uses the non-strict lower and upper inequalities in the same direction as the display at the opening of printed page three.",
+      "definitions": "The lower constant is the real exponential at one divided by real pi, and the upper constant is real one. The ratio is the area over pseudo-area already fixed above.",
+      "dependencies": "This formulation depends only on the geometric definitions and real constants. The partial results and the separate noncyclicity disproof are neither premises nor subgoals.",
+      "hypotheses": "Only the size guard, simple boundary order and positive-radius common circle restrict the geometric domain. There is no extra restriction on the relative lengths of sides.",
+      "nonvacuity": "Admissible triangles and regular polygons are in the domain. The question poses an actual comparison of two real quantities with a positive pseudo-area denominator.",
+      "quantifiers": "Both comparisons are demanded for each side count and vertex map satisfying the earlier guards. The two numerical constants are independent of that side count.",
+      "scope_and_credit": "Chouikha attributes the page three question to Paul Lévy. Chouikha’s page fifteen first remark revisits the unrestricted upper comparison, and the page sixteen second remark asks a different implication.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0e54f70b9d2a9355de0feb0ad256adb059e4336c2237c4692f31b432102ff2d5",
+  "repository": "lean4human/L4H-20261211-084320-AE1D-LevyPseudoAreaBoundsForCyclicPolygons",
+  "reviewer_operation": "site-review-okrXpOghuV8wmFHyegbv3O5J6GLYovsZSiRmRLQgvjw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six paired source and Lean anchors jointly cover the domain, the size and vertex quantifiers, simple boundary order, the common circle, every side and the perimeter, unsigned area, the pseudo-area and quotient, and both weak inequalities. The exact comparison is reproduced at the opening of Chouikha’s printed page three and attributed there to Lévy. The audited target retains every side length permitted by the geometry and neither changes the comparison to the regular-polygon reference nor imports the extra side conditions from the partial upper-bound theorems.",
+  "source_digest": "39682d9305868e488afa3540f62046a6d608176f2c28311dc2ed83efb3b21366",
+  "target_id": "proposition"
+}
